@@ -747,38 +747,123 @@ body:has(.mobile-menu[open]) .scroll-badge { opacity: 0; }
 
 .closing-number { color: var(--signal); letter-spacing: -.08em; font-family: var(--font-didone); font-size: clamp(4rem, 8vw, 8rem); line-height: .68; display: block; }
 
-/* ---------- Contact band（首页 about 区底部） ---------- */
-.contact-band { border-bottom: 1px solid var(--line-strong); padding: clamp(4.5rem, 9vw, 7.5rem) 0; text-align: center; }
+/* ---------- Contact band（首页 00 / Contact 栏目 · 第40轮重做：光晕 + 状态胶囊 + 玻璃卡片 + 扫光 CTA） ---------- */
+.contact-band {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(5rem, 10vw, 8.5rem) 0 clamp(4.5rem, 9vw, 7.5rem);
+  text-align: center;
+}
+/* 背后两团缓慢漂移的信号色光晕 */
+.contact-aura { position: absolute; inset: -18% -10%; z-index: -1; pointer-events: none; }
+.contact-aura::before, .contact-aura::after { content: ""; position: absolute; border-radius: 50%; filter: blur(72px); }
+.contact-aura::before {
+  width: 44rem; height: 26rem; left: -10rem; top: -7rem;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--signal) 32%, transparent), transparent 78%);
+  animation: contact-drift-a 18s ease-in-out infinite alternate;
+}
+.contact-aura::after {
+  width: 40rem; height: 24rem; right: -9rem; bottom: -9rem;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--signal) 24%, transparent), transparent 78%);
+  animation: contact-drift-b 22s ease-in-out infinite alternate;
+}
+@keyframes contact-drift-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(7rem, 3rem, 0) scale(1.14); } }
+@keyframes contact-drift-b { from { transform: translate3d(0, 0, 0) scale(1.06); } to { transform: translate3d(-6rem, -3rem, 0) scale(.95); } }
+
+.contact-index { margin: 0; }
+/* 状态胶囊：脉冲圆点 + Open to work */
+.contact-status {
+  margin: 1.4rem auto .4rem; display: inline-flex; align-items: center; gap: .6rem;
+  font-family: var(--font-mono); font-size: .68rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft); border: 1px solid var(--glass-border); background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), inset 0 1px var(--glass-hl);
+  border-radius: 999px; padding: .45rem .95rem .45rem .8rem;
+}
+.contact-pulse {
+  width: .5rem; height: .5rem; border-radius: 50%; background: var(--signal);
+  animation: contact-ping 2.4s var(--ease) infinite;
+}
+@keyframes contact-ping {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 .6rem transparent; }
+}
+/* 标题：放大 + 信号色扫光（background-clip:text；起始位置纯墨色，扫光流过时闪出信号色） */
 .contact-title {
-  margin: 0; color: var(--ink);
+  margin: .9rem 0 0; color: var(--ink);
   font-family: var(--font-didone); font-style: italic; font-weight: 400;
-  font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -.015em;
+  font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: 1.02; letter-spacing: -.02em;
+  background: linear-gradient(100deg, var(--ink) 0%, var(--ink) 40%, var(--signal) 50%, var(--ink) 60%, var(--ink) 100%);
+  background-size: 240% 100%; background-position: 0% 0;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: contact-sheen 9s linear infinite;
 }
-.contact-dot { color: var(--signal); font-style: normal; }
+.contact-dot { color: var(--signal); font-style: normal; -webkit-text-fill-color: var(--signal); }
+@keyframes contact-sheen { 0% { background-position: 100% 0; } 100% { background-position: 0% 0; } }
+.contact-sub { margin: 1.1rem auto 0; max-width: 36rem; color: var(--ink-soft); font-size: .95rem; line-height: 1.9; }
+/* 三张玻璃联系卡 */
 .contact-list {
-  list-style: none; margin: clamp(2.6rem, 5vw, 4rem) auto 0; padding: 0;
+  list-style: none; margin: clamp(2.4rem, 4.5vw, 3.6rem) auto 0; padding: 0;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 64rem; border-top: 1px solid var(--line-strong);
+  gap: clamp(.9rem, 1.6vw, 1.4rem); max-width: 72rem; text-align: left;
 }
-.contact-list li { position: relative; padding: clamp(1.5rem, 3vw, 2.2rem) clamp(.8rem, 2vw, 1.8rem) 0; }
-.contact-list li + li { border-left: 1px solid var(--line-strong); }
-.contact-label { display: block; color: var(--ink-soft); font-family: var(--font-mono); font-size: .7rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
-.contact-value { display: inline-block; margin-top: .6rem; color: var(--ink); font-family: var(--font-didone); font-size: clamp(1rem, 1.6vw, 1.28rem); line-height: 1.45; overflow-wrap: anywhere; }
+.contact-card {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  column-gap: .95rem; row-gap: .18rem; text-align: left;
+  padding: clamp(1.15rem, 2vw, 1.5rem) clamp(1.05rem, 2vw, 1.4rem);
+  border: 1px solid var(--glass-border); border-radius: 1.35rem;
+  background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), inset 0 1px var(--glass-hl);
+  transition: transform .35s var(--ease), border-color .25s, box-shadow .3s, background .3s;
+}
+.contact-card:hover {
+  transform: translateY(-6px); border-color: color-mix(in srgb, var(--signal) 42%, transparent);
+  box-shadow: 0 26px 56px -24px color-mix(in srgb, var(--signal) 40%, transparent), inset 0 1px var(--glass-hl);
+}
+.contact-icon {
+  grid-row: 1 / span 2; width: 2.7rem; height: 2.7rem; border-radius: 50%;
+  display: grid; place-items: center; color: var(--ink-soft);
+  border: 1px solid var(--glass-border); background: var(--glass-bg-strong);
+  box-shadow: inset 0 1px var(--glass-hl);
+  transition: background .3s, border-color .3s, color .3s, transform .35s var(--ease);
+}
+.contact-card:hover .contact-icon { background: var(--signal); border-color: var(--signal); color: #fff; transform: rotate(-8deg) scale(1.06); }
+.contact-label { grid-column: 2; grid-row: 1; display: block; color: var(--ink-soft); font-family: var(--font-mono); font-size: .66rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.contact-value { grid-column: 2; grid-row: 2; display: inline-block; margin: 0; color: var(--ink); font-family: var(--font-didone); font-size: clamp(.9rem, 1.1vw, 1.08rem); line-height: 1.4; overflow-wrap: anywhere; text-align: left; }
 a.contact-value { border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
 a.contact-value:hover { color: var(--signal); border-bottom-color: var(--signal); }
-/* 整项可点：值元素的伪元素透明铺满整个 li，标签与留白区域点击均有反应 */
+/* 整卡可点：值元素的伪元素透明铺满整个卡片 */
 .contact-value::after { content: ""; position: absolute; inset: 0; }
+.contact-arrow { grid-column: 3; grid-row: 1 / span 2; color: var(--muted); display: grid; place-items: center; transition: transform .3s var(--ease), color .25s; }
+.contact-arrow svg { width: 16px; height: 16px; }
+.contact-card:hover .contact-arrow { transform: translate(.2rem, -.2rem); color: var(--signal); }
+.contact-card:hover .contact-value { color: var(--signal); }
 /* 企业微信 ID：按钮化 + 一键复制反馈 */
-.contact-copy { border: 0; background: none; padding: 0; cursor: pointer; }
+.contact-copy { border: 0; background: none; padding: 0; cursor: pointer; font-family: inherit; }
 .contact-copy:hover { color: var(--signal); }
 .contact-copy-id { border-bottom: 1px dashed var(--line-strong); transition: border-color .2s; }
 .contact-copy:hover .contact-copy-id { border-bottom-color: var(--signal); }
 .contact-copy.is-copied { color: var(--signal); }
 .contact-copy.is-copied .contact-copy-id { display: none; }
 .contact-copy.is-copied .contact-copy-ok { display: inline; }
-@media (max-width: 640px) {
-  .contact-list { grid-template-columns: 1fr; }
-  .contact-list li + li { border-left: 0; border-top: 1px solid var(--line-strong); }
+/* 底部主 CTA：自动扫光 */
+.contact-cta-row { margin-top: clamp(2rem, 4vw, 2.8rem); display: flex; justify-content: center; }
+.contact-cta { min-height: 3.2rem; padding: .8rem 1.6rem; font-size: .86rem; letter-spacing: .04em; gap: .55rem; position: relative; overflow: hidden; }
+.contact-cta svg { width: 16px; height: 16px; }
+.contact-cta-arr { transition: transform .25s var(--ease); }
+.contact-cta:hover .contact-cta-arr { transform: translateX(.25rem); }
+.contact-cta-shine {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 46%; pointer-events: none;
+  background: linear-gradient(115deg, transparent, #ffffff66, transparent);
+  transform: translateX(-130%) skewX(-18deg);
+  animation: contact-cta-shine 4.8s ease-in-out infinite;
+}
+@keyframes contact-cta-shine { 0%, 58% { transform: translateX(-130%) skewX(-18deg); } 88%, 100% { transform: translateX(330%) skewX(-18deg); } }
+@media (max-width: 1080px) {
+  .contact-list { grid-template-columns: 1fr; max-width: 32rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-aura::before, .contact-aura::after, .contact-title, .contact-pulse, .contact-cta-shine { animation: none; }
+  .contact-cta-shine { display: none; }
 }
 
 /* ==========================================================================
@@ -2130,3 +2215,43 @@ body.page-home .site-footer .site-shell {
   width: 100%;
   padding-inline: clamp(1.5rem, 4vw, 4.5rem);
 }
+
+/* ==========================================================================
+   第40轮 · Resume 课程区块（Coursework）
+   32 门已修/在修课程，按方向分 4 组；玻璃卡片 + 胶囊标签，在修课程虚线描边 + 小旗标
+   ========================================================================== */
+.resume-courses-note {
+  margin: .1rem 0 1.6rem; font-family: var(--font-mono); font-size: .66rem; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.course-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; align-items: start; }
+.course-group {
+  border: 1px solid var(--glass-border); background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), inset 0 1px var(--glass-hl);
+  border-radius: 1.35rem; padding: 1.2rem 1.25rem 1.3rem;
+  transition: border-color .25s;
+}
+.course-group:hover { border-color: color-mix(in srgb, var(--signal) 36%, transparent); }
+.course-group-head { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .85rem; }
+.course-group-no { font-family: var(--font-mono); font-size: .62rem; font-weight: 500; letter-spacing: .12em; color: var(--signal); }
+.course-group-head h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; color: var(--ink); letter-spacing: -.01em; }
+.course-group-count { margin-left: auto; font-family: var(--font-mono); font-size: .64rem; color: var(--muted); letter-spacing: .06em; }
+.course-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .42rem; }
+.course-tag {
+  display: inline-flex; align-items: center; gap: .38rem; max-width: 100%;
+  font-family: var(--font-body); font-size: .78rem; line-height: 1.35; color: var(--ink-soft);
+  padding: .4rem .72rem; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface);
+  transition: border-color .2s, color .2s, transform .2s var(--ease), background .2s;
+}
+.course-tag:hover { border-color: var(--signal); color: var(--ink); transform: translateY(-2px); }
+.course-tag.is-ongoing { border-style: dashed; border-color: color-mix(in srgb, var(--signal) 48%, transparent); color: var(--ink); }
+.course-flag {
+  flex: none; font-family: var(--font-mono); font-size: .56rem; font-weight: 500; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--signal); background: var(--signal-soft);
+  border-radius: 999px; padding: .16rem .42rem; line-height: 1.2;
+}
+[data-theme="deepsea"] .course-tag { background: #ffffff; border-color: #1c2b5222; }
+@media (max-width: 860px) { .course-groups { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .course-tag { font-size: .74rem; padding: .36rem .64rem; } }

@@ -232,7 +232,7 @@
 
   /* ---------- 滚动渐显（ IntersectionObserver ） ---------- */
   var revealTargets = document.querySelectorAll(
-    ".index-hero, .listing-section, .award-group, .project-card, .up-card, .about-layout, .resume-layout, .resume-doc, .hobby-group, .editorial-section, .resume-project, .timeline-entry, .post-card, .home-band, .band-card, .projects-hero, .photo-strip-wrap, .band-resume-item"
+    ".index-hero, .listing-section, .award-group, .project-card, .up-card, .about-layout, .resume-layout, .resume-doc, .hobby-group, .editorial-section, .resume-project, .timeline-entry, .post-card, .home-band, .contact-band, .band-card, .projects-hero, .photo-strip-wrap, .band-resume-item"
   );
   if (revealTargets.length) {
     if (reduced || !("IntersectionObserver" in window)) {
@@ -777,17 +777,18 @@
      主页全板块滚动：右侧圆点导航（scrollspy，按视口中心就近高亮）
      ========================================================================== */
   (function sectionDots() {
-    var bands = Array.prototype.slice.call(document.querySelectorAll(".home-band[id]"));
+    var bands = Array.prototype.slice.call(document.querySelectorAll(".home-band[id], .contact-band[id]"));
     if (!bands.length || reduced) return;
     var nav = document.createElement("nav");
     nav.className = "section-dots";
     nav.setAttribute("aria-label", i18nKeyOf("aria_section_dots") || "Section navigation");
     var labels = [
-      { id: "band-about", label: i18nKeyOf("band_about_title") || "About" },
-      { id: "band-projects", label: i18nKeyOf("band_projects_title") || "Projects" },
-      { id: "band-awards", label: i18nKeyOf("band_awards_title") || "Awards" },
-      { id: "band-resume", label: i18nKeyOf("band_resume_title") || "Resume" },
-      { id: "band-hobby", label: i18nKeyOf("band_hobby_title") || "Hobby" }
+      { id: "band-contact", key: "band_contact_title", label: "Contact" },
+      { id: "band-about", key: "band_about_title", label: "About" },
+      { id: "band-projects", key: "band_projects_title", label: "Projects" },
+      { id: "band-awards", key: "band_awards_title", label: "Awards" },
+      { id: "band-resume", key: "band_resume_title", label: "Resume" },
+      { id: "band-hobby", key: "band_hobby_title", label: "Hobby" }
     ];
     function i18nKeyOf(k) {
       var lang = root.lang === "en" ? "en" : "zh";
@@ -798,7 +799,7 @@
       var a = document.createElement("a");
       a.href = "#" + item.id;
       a.setAttribute("data-dot", item.id);
-      a.innerHTML = "<span>" + item.label + "</span>";
+      a.innerHTML = "<span>" + (i18nKeyOf(item.key) || item.label) + "</span>";
       nav.appendChild(a);
     });
     document.body.appendChild(nav);
@@ -832,12 +833,7 @@
       nav.setAttribute("aria-label", i18nKeyOf("aria_section_dots") || "Section navigation");
       labels.forEach(function (item) {
         var a = links[item.id];
-        if (a) a.innerHTML = "<span>" + (i18nKeyOf(
-          item.id === "band-about" ? "band_about_title" :
-          item.id === "band-projects" ? "band_projects_title" :
-          item.id === "band-awards" ? "band_awards_title" :
-          item.id === "band-resume" ? "band_resume_title" : "band_hobby_title"
-        ) || item.label) + "</span>";
+        if (a) a.innerHTML = "<span>" + (i18nKeyOf(item.key) || item.label) + "</span>";
       });
     });
     update();
