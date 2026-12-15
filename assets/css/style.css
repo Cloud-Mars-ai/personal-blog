@@ -2255,3 +2255,24 @@ body.page-home .site-footer .site-shell {
 [data-theme="deepsea"] .course-tag { background: #ffffff; border-color: #1c2b5222; }
 @media (max-width: 860px) { .course-groups { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .course-tag { font-size: .74rem; padding: .36rem .64rem; } }
+
+/* ==========================================================================
+   第41轮 · Resume Profile：关键词式标题 + 机械工程师卡通立绘
+   （Profile 行改双列：左文案 / 右立绘；h2 仍为 section 直接子项，沿用既有规则）
+   ========================================================================== */
+.resume-profile { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(1.2rem, 3vw, 2.6rem); align-items: center; }
+.resume-profile > .eyebrow, .resume-profile > h2, .resume-profile > .resume-profile-sub { grid-column: 1; }
+.resume-section.resume-profile > h2 { font-size: clamp(1.7rem, 3.1vw, 2.55rem); margin: .9rem 0 .7rem; word-break: keep-all; }
+.resume-mascot { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; justify-self: end; }
+.resume-mascot img {
+  display: block; width: clamp(7.5rem, 11vw, 10rem); height: auto;
+  filter: drop-shadow(0 16px 20px color-mix(in srgb, var(--ink) 13%, transparent));
+  transform-origin: 50% 100%;
+  transition: transform .4s var(--ease);
+}
+.resume-mascot:hover img { transform: translateY(-4px) rotate(-1.5deg); }
+@media (max-width: 640px) {
+  .resume-profile { grid-template-columns: 1fr; }
+  .resume-mascot { grid-column: 1; grid-row: auto; justify-self: end; margin-top: .3rem; }
+  .resume-mascot img { width: 7.25rem; }
+}
