@@ -232,7 +232,7 @@
 
   /* ---------- 滚动渐显（ IntersectionObserver ） ---------- */
   var revealTargets = document.querySelectorAll(
-    ".index-hero, .listing-section, .award-group, .project-card, .up-card, .about-layout, .resume-layout, .resume-doc, .hobby-group, .editorial-section, .resume-project, .timeline-entry, .post-card, .home-band, .contact-band, .band-card, .projects-hero, .photo-strip-wrap, .band-resume-item"
+    ".index-hero, .listing-section, .award-group, .project-card, .up-card, .about-layout, .resume-layout, .resume-doc, .hobby-group, .editorial-section, .resume-project, .timeline-entry, .post-card, .home-band, .contact-band, .band-card, .projects-hero, .photo-strip-wrap, .film-wrap, .band-resume-item"
   );
   if (revealTargets.length) {
     if (reduced || !("IntersectionObserver" in window)) {
@@ -698,12 +698,17 @@
     try { saved = localStorage.getItem(KEY); } catch (e) {}
     var wantOn = saved !== "off";
 
+    /* 性能（第42轮）：原 preload="auto" 会让每个页面无条件预载 2.6MB 的 mp3；
+       现在 preload="none"，等真正需要播放（首次交互或点按钮）时才挂上 src 加载 */
     var audio = document.createElement("audio");
-    audio.src = SRC;
     audio.loop = true;
-    audio.preload = "auto";
+    audio.preload = "none";
     audio.volume = VOL;
     document.body.appendChild(audio);
+    var srcAttached = false;
+    var ensureSrc = function () {
+      if (!srcAttached) { audio.src = SRC; srcAttached = true; }
+    };
 
     var btn = document.createElement("button");
     btn.type = "button";
@@ -732,14 +737,11 @@
     var persist = function (on) { try { localStorage.setItem(KEY, on ? "on" : "off"); } catch (e) {} };
 
     var tryPlay = function () {
+      ensureSrc();
       var p = audio.play();
       if (p && typeof p.then === "function") {
         p.then(function () { syncLabel(); })["catch"](function () { /* 等待首次交互 */ });
       } else { syncLabel(); }
-    };
-    var kick = function () {
-      if (!wantOn) return;
-      tryPlay();
     };
 
     btn.addEventListener("click", function () {
@@ -754,11 +756,11 @@
     /* 语言切换后刷新提示文案 */
     document.addEventListener("i18napplied", syncLabel);
 
+    btn.classList.add("is-ready");
     if (wantOn) {
-      audio.addEventListener("loadeddata", function () { btn.classList.add("is-ready"); kick(); });
-      kick();
-      /* 自动播放被拦：首次触摸/点击/按键即启动（一次性） */
-      var onFirst = function () {
+      /* 自动播放被拦：首次交互才加载并启动（一次性）；点在音乐按钮上由按钮自己处理 */
+      var onFirst = function (e) {
+        if (e && e.target && e.target.closest && e.target.closest("[data-music-toggle]")) return;
         if (wantOn && audio.paused) tryPlay();
         window.removeEventListener("pointerdown", onFirst);
         window.removeEventListener("touchstart", onFirst);
@@ -767,8 +769,6 @@
       window.addEventListener("pointerdown", onFirst, { passive: true });
       window.addEventListener("touchstart", onFirst, { passive: true });
       window.addEventListener("keydown", onFirst);
-    } else {
-      btn.classList.add("is-ready");
     }
     syncLabel();
   })();

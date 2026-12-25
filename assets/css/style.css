@@ -2276,3 +2276,44 @@ body.page-home .site-footer .site-shell {
   .resume-mascot { grid-column: 1; grid-row: auto; justify-self: end; margin-top: .3rem; }
   .resume-mascot img { width: 7.25rem; }
 }
+
+/* ==========================================================================
+   第42轮 · Projects 页「小组作业短片」占位（面包王子）—— 视频待上传，先用封面占位
+   ========================================================================== */
+.film-wrap { padding-top: clamp(1.6rem, 3vw, 2.4rem); }
+.film-card {
+  display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.6rem);
+  align-items: center;
+  border: 1px solid var(--glass-border); background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow), inset 0 1px var(--glass-hl);
+  border-radius: 1.6rem; padding: clamp(.8rem, 1.6vw, 1.1rem);
+  transition: transform .3s var(--ease), border-color .25s;
+}
+.film-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--signal) 38%, transparent); }
+.film-poster { position: relative; margin: 0; border-radius: 1.1rem; overflow: hidden; aspect-ratio: 16 / 9; background: var(--paper-strong); }
+.film-poster img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.film-card:hover .film-poster img { transform: scale(1.03); }
+.film-play {
+  position: absolute; inset: 0; margin: auto; width: 3.3rem; height: 3.3rem; border-radius: 50%;
+  display: grid; place-items: center; color: #fff;
+  background: color-mix(in srgb, var(--ink) 58%, transparent);
+  border: 1px solid #ffffff5c; box-shadow: 0 10px 24px #00000038, inset 0 1px #ffffff33;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: transform .3s var(--ease), background .25s;
+}
+.film-card:hover .film-play { transform: scale(1.08); background: var(--signal); }
+.film-play svg { margin-left: .16rem; }
+.film-body { padding: .4rem clamp(.6rem, 1.6vw, 1.4rem) .4rem .2rem; }
+.film-badge {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-family: var(--font-mono); font-size: .62rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--signal); background: var(--signal-soft); border-radius: 999px; padding: .3rem .7rem;
+}
+.film-badge::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--signal); }
+.film-body h3 { margin: .8rem 0 .5rem; color: var(--ink); font-family: var(--font-didone); font-weight: 400; letter-spacing: -.02em; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; }
+.film-body p { margin: 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.9; max-width: 46ch; }
+@media (max-width: 760px) {
+  .film-card { grid-template-columns: 1fr; }
+  .film-body { padding: .2rem .6rem .8rem; }
+}
