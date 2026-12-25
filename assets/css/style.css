@@ -2305,14 +2305,8 @@ body.page-home .site-footer .site-shell {
 .film-card:hover .film-play { transform: scale(1.08); background: var(--signal); }
 .film-play svg { margin-left: .16rem; }
 .film-body { padding: .4rem clamp(.6rem, 1.6vw, 1.4rem) .4rem .2rem; }
-.film-badge {
-  display: inline-flex; align-items: center; gap: .45rem;
-  font-family: var(--font-mono); font-size: .62rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--signal); background: var(--signal-soft); border-radius: 999px; padding: .3rem .7rem;
-}
-.film-badge::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: var(--signal); }
-.film-body h3 { margin: .8rem 0 .5rem; color: var(--ink); font-family: var(--font-didone); font-weight: 400; letter-spacing: -.02em; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; }
-.film-body p { margin: 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.9; max-width: 46ch; }
+.film-body h3 { margin: 0 0 .55rem; color: var(--ink); font-family: var(--font-didone); font-weight: 400; letter-spacing: -.02em; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; }
+.film-body .film-caption { margin: 0; color: var(--ink-soft); font-size: .86rem; line-height: 1.85; max-width: 46ch; }
 @media (max-width: 760px) {
   .film-card { grid-template-columns: 1fr; }
   .film-body { padding: .2rem .6rem .8rem; }
